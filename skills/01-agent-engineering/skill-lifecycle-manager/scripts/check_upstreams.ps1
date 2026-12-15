@@ -221,6 +221,8 @@ function Invoke-RepoMode {
 
     foreach ($entry in @($index.sources)) {
         if ($entry.classification -ne "open-source") { continue }
+        # 停止更新的条目（例如上游仓库已删除）不再访问上游。
+        if ($entry.updatePolicy -eq "none") { continue }
 
         $localPath = Join-Path $RepoRoot ($entry.path -replace "/", "\")
         $result = [ordered]@{

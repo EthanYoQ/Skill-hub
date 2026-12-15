@@ -1,6 +1,6 @@
 {
   "version": "1.1",
-  "updated_at": "2026-12-15",
+  "updated_at": "2026-12-16",
   "purpose": "Track verified original upstream repositories for Skill-hub skills so future upgrades can compare evidence-backed sources instead of guessing by skill name.",
   "scope": {
     "startsFrom": [
@@ -351,15 +351,15 @@
         "commit": "ae3d80c30f89f8811e27189838f8a1f34572d062"
       },
       "license": "Apache-2.0",
-      "updatePolicy": "mapped",
-      "status": "installed-snapshot-current",
+      "updatePolicy": "none",
+      "status": "upstream-retired",
       "evidence": [
         "Installed tree matched the pinned upstream directory file-for-file before backup."
       ],
       "verificationPath": [
         "Compare the installed-source hash in docs/astra-transition-skill-snapshots.md and the pinned upstream tree."
       ],
-      "notes": "Backup of the installed Skill removed from the active Codex roots during the Astra transition."
+      "notes": "Backup of the installed Skill removed from the active Codex roots during the Astra transition. Retired upstream on 2026-10-21 (heygen-com/hyperframes 68822931, workflow skills folded into the hyperframes skill). Local copy is frozen at the last reviewed commit."
     },
     {
       "name": "hyperframes",
@@ -399,15 +399,15 @@
         "commit": "ae3d80c30f89f8811e27189838f8a1f34572d062"
       },
       "license": "Apache-2.0",
-      "updatePolicy": "mapped",
-      "status": "installed-snapshot-current",
+      "updatePolicy": "none",
+      "status": "upstream-retired",
       "evidence": [
         "Installed tree matched the pinned upstream directory file-for-file before backup."
       ],
       "verificationPath": [
         "Compare the installed-source hash in docs/astra-transition-skill-snapshots.md and the pinned upstream tree."
       ],
-      "notes": "Backup of the installed Skill removed from the active Codex roots during the Astra transition."
+      "notes": "Backup of the installed Skill removed from the active Codex roots during the Astra transition. Retired upstream on 2026-10-21 (heygen-com/hyperframes 68822931, workflow skills folded into the hyperframes skill). Local copy is frozen at the last reviewed commit."
     },
     {
       "name": "hyperframes-audio",
@@ -423,15 +423,15 @@
         "commit": "ae3d80c30f89f8811e27189838f8a1f34572d062"
       },
       "license": "Apache-2.0",
-      "updatePolicy": "mapped",
-      "status": "installed-snapshot-validator-mapped",
+      "updatePolicy": "none",
+      "status": "upstream-retired",
       "evidence": [
         "Installed tree matched the pinned upstream before a description-only angle-bracket normalization required by the repository validator."
       ],
       "verificationPath": [
         "Compare the installed-source hash in docs/astra-transition-skill-snapshots.md and the pinned upstream tree."
       ],
-      "notes": "Automatic mirror is disabled because the public Skill Hub copy normalizes one custom-element mention in frontmatter."
+      "notes": "Automatic mirror is disabled because the public Skill Hub copy normalizes one custom-element mention in frontmatter. Retired upstream on 2026-10-21 (heygen-com/hyperframes 68822931, workflow skills folded into the hyperframes skill). Local copy is frozen at the last reviewed commit."
     },
     {
       "name": "hyperframes-cli",
@@ -471,15 +471,15 @@
         "commit": "ae3d80c30f89f8811e27189838f8a1f34572d062"
       },
       "license": "Apache-2.0",
-      "updatePolicy": "mapped",
-      "status": "installed-snapshot-current",
+      "updatePolicy": "none",
+      "status": "upstream-retired",
       "evidence": [
         "Installed tree matched the pinned upstream directory file-for-file before backup."
       ],
       "verificationPath": [
         "Compare the installed-source hash in docs/astra-transition-skill-snapshots.md and the pinned upstream tree."
       ],
-      "notes": "Backup of the installed Skill removed from the active Codex roots during the Astra transition."
+      "notes": "Backup of the installed Skill removed from the active Codex roots during the Astra transition. Retired upstream on 2026-10-21 (heygen-com/hyperframes 68822931, workflow skills folded into the hyperframes skill). Local copy is frozen at the last reviewed commit."
     },
     {
       "name": "hyperframes-creative",
@@ -495,15 +495,15 @@
         "commit": "ae3d80c30f89f8811e27189838f8a1f34572d062"
       },
       "license": "Apache-2.0",
-      "updatePolicy": "mapped",
-      "status": "installed-snapshot-with-declared-divergence",
+      "updatePolicy": "none",
+      "status": "upstream-retired",
       "evidence": [
         "The installed snapshot differs from the pinned upstream only at references/house-style.md."
       ],
       "verificationPath": [
         "Compare the installed-source hash and declared divergence in docs/astra-transition-skill-snapshots.md."
       ],
-      "notes": "The older installed file is intentionally preserved; updates require review."
+      "notes": "The older installed file is intentionally preserved; updates require review. Retired upstream on 2026-10-21 (heygen-com/hyperframes 68822931, workflow skills folded into the hyperframes skill). Local copy is frozen at the last reviewed commit."
     },
     {
       "name": "hyperframes-keyframes",
@@ -519,15 +519,15 @@
         "commit": "ae3d80c30f89f8811e27189838f8a1f34572d062"
       },
       "license": "Apache-2.0",
-      "updatePolicy": "mapped",
-      "status": "installed-snapshot-current",
+      "updatePolicy": "none",
+      "status": "upstream-retired",
       "evidence": [
         "Installed tree matched the pinned upstream directory file-for-file before backup."
       ],
       "verificationPath": [
         "Compare the installed-source hash in docs/astra-transition-skill-snapshots.md and the pinned upstream tree."
       ],
-      "notes": "Backup of the installed Skill removed from the active Codex roots during the Astra transition."
+      "notes": "Backup of the installed Skill removed from the active Codex roots during the Astra transition. Retired upstream on 2026-10-21 (heygen-com/hyperframes 68822931, workflow skills folded into the hyperframes skill). Local copy is frozen at the last reviewed commit."
     },
     {
       "name": "hyperframes-registry",
@@ -671,8 +671,8 @@
         "date": "2026-09-15",
         "commit": "32c56928ded4f9e2c2b80e099dc7abb793d2c30b"
       },
-      "updatePolicy": "mirror",
-      "status": "updated",
+      "updatePolicy": "none",
+      "status": "upstream-removed",
       "evidence": [
         "Prior source index entry existed or explicit local URL was present.",
         "Repository cloned or fetched during this audit.",
@@ -682,7 +682,7 @@
         ".\\skills\\01-agent-engineering\\skill-lifecycle-manager\\scripts\\check_upstreams.ps1",
         "Compare normalized file hashes before any mirror or mapped update."
       ],
-      "notes": "Explicit GitHub clone URL exists in local README; exact upstream directory verified by read-only normalized hash audit.",
+      "notes": "Upstream repository was deleted by its author (404 since 2026-09). Local copy is frozen at the last verified commit. Third-party re-uploads exist but are not the original author; do not switch to one without reviewing its code.",
       "normalization": {
         "trimTrailingWhitespace": true
       }
@@ -852,13 +852,13 @@
       "path": "skills/10-business-industry/contract-review/",
       "classification": "open-source",
       "upstream": {
-        "url": "https://github.com/xfs96192/claude-config",
-        "path": "skills/contract-review/",
+        "url": "https://github.com/xfs96192/legal-assistant-skills",
+        "path": "contract-review/",
         "ref": "main"
       },
       "lastChecked": {
-        "date": "2026-08-29",
-        "commit": "5f2f92723780bb2d3c1c8076016da27559ee6159"
+        "date": "2026-12-16",
+        "commit": "0a26d52ce40ce4ce6058a5640399b10413feb7ec"
       },
       "updatePolicy": "mapped",
       "status": "mapped-current",
@@ -871,7 +871,7 @@
         ".\\skills\\01-agent-engineering\\skill-lifecycle-manager\\scripts\\check_upstreams.ps1",
         "Compare normalized file hashes before any mirror or mapped update."
       ],
-      "notes": "Upstream directory verified through LobeHub source link and clone. Local SKILL.md localizes the frontmatter description; other files matched in normalized comparison."
+      "notes": "Original repository xfs96192/claude-config was removed (404 since 2026-09); the same author now publishes the skill in legal-assistant-skills. Compared 2026-12-16: every file matches except the localized frontmatter description in SKILL.md."
     },
     {
       "name": "creating-financial-models",
