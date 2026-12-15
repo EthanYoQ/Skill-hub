@@ -81,7 +81,7 @@
 | **wechat-article** | [skills/07-media-content/wechat-article/](../skills/07-media-content/wechat-article/) | 傅盛风格的公众号文章创作：对话式、故事驱动、有观点。 |
 | **xlsx** | [skills/07-media-content/xlsx/](../skills/07-media-content/xlsx/) | 电子表格 .xlsx/.csv 等创建、编辑、公式、格式、数据分析与可视化。 |
 | **yq-editorial-presentation-html** | [skills/07-media-content/yq-editorial-presentation-html/](../skills/07-media-content/yq-editorial-presentation-html/) | Anthropic 暖色编辑设计语言，用于演示/case sharing/战略汇报。 |
-| **yq-org-chart-html** | [skills/07-media-content/yq-org-chart-html/](../skills/07-media-content/yq-org-chart-html/) | 把翻拍的 Workday 或猎头组织架构照片，整理成可搜索、可展开、可编辑的单文件 HTML 架构图时使用。 |
+| **yq-org-chart-html** | [skills/07-media-content/yq-org-chart-html/](../skills/07-media-content/yq-org-chart-html/) | 把翻拍的 Workday 或猎头组织架构照片，整理成可搜索、可展开、可编辑的单文件 HTML 架构图，并可在图的上方、下方加介绍、表格等内容时使用。 |
 | **yq-software-promo-video** | [skills/07-media-content/yq-software-promo-video/](../skills/07-media-content/yq-software-promo-video/) | 制作 45 秒软件拉新宣传短视频（纸艺定格或实机动效），涵盖痛点钩子分镜、全屏实机与局部放大双层构图、原速连贯 TTS 配音反推切镜、全局节拍立体声配乐混音校验及多平台防限流封面文案；当用户要为桌面软件、Web 应用、CLI 或开源项目制作 30-60 秒宣传片、产品功能演示短视频或 B站/抖音/小红书/知乎投放物料时使用。 |
 | **yq-ui-checks** | [skills/07-media-content/yq-ui-checks/](../skills/07-media-content/yq-ui-checks/) | 开发或审查界面的反馈、可读性和交互边界时使用。 |
 

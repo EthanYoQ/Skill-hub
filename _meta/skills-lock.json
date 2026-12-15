@@ -1,6 +1,6 @@
 {
   "version": "2.0",
-  "generated_at": "2026-12-15T20:41:45+00:00",
+  "generated_at": "2026-12-16T05:34:05+08:00",
   "note": "Rebuilt indexes from repository SKILL.md files. Total: 60 shared + 0 projects = 60 total",
   "counts": {
     "shared": 60,
@@ -277,7 +277,7 @@
       "name": "yq-org-chart-html",
       "domain": "07-media-content",
       "path": "skills/07-media-content/yq-org-chart-html/",
-      "descriptionZh": "把翻拍的 Workday 或猎头组织架构照片，整理成可搜索、可展开、可编辑的单文件 HTML 架构图时使用。"
+      "descriptionZh": "把翻拍的 Workday 或猎头组织架构照片，整理成可搜索、可展开、可编辑的单文件 HTML 架构图，并可在图的上方、下方加介绍、表格等内容时使用。"
     },
     {
       "name": "yq-software-promo-video",

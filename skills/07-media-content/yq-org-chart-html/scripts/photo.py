@@ -4,7 +4,7 @@
 用法：
   python photo.py scan <照片目录或文件...> --out <工作目录>
   python photo.py zoom <照片> <左,上,右,下 百分比> --out <输出.png>
-依赖：pip install pillow rapidocr-onnxruntime
+依赖：Pillow；文字识别另需 rapidocr-onnxruntime，没有时只切图
 """
 import argparse
 import json
@@ -118,7 +118,7 @@ def scan(args):
         ocr = RapidOCR()
     except ImportError:
         ocr = None
-        print("提示：未安装 rapidocr-onnxruntime，只切图、不做文字识别。安装：pip install rapidocr-onnxruntime")
+        print("提示：未安装 rapidocr-onnxruntime，只切图、不做文字识别。能联网就运行 pip install rapidocr-onnxruntime；不能就直接看放大图抄写")
     data, md = {}, ["# 识别结果（机器识别，有错字，仅供定位和核对）", "", "坐标是百分比：x 从左到右，y 从上到下。"]
     for i, f in enumerate(files, 1):
         key, im = f"P{i}", load(f)
@@ -131,17 +131,22 @@ def scan(args):
         band = im.crop((0, round(im.height * top / 100), im.width, round(im.height * bottom / 100)))
         n = min(4, max(2, round(band.width / 620)))
         step = band.width / n
+        # 没有文字识别就裁不掉无关区域，整张竖图要再分几排，否则放大不了
+        rows = 1 if texts else max(1, round(band.height / step))
+        tall = band.height / rows
         names = []
-        for c in range(n):
-            part = band.crop((max(0, round((c - .12) * step)), 0, min(band.width, round((c + 1.12) * step)), band.height))
-            part = enlarge(part, min(3, 1500 / max(part.size)))
-            name = f"{key}-{c + 1}.png"
-            part.save(out / "crops" / name)
-            names.append(name)
-        md += ["", f"## {key} = {f.name}", f"放大图（从左到右）：{', '.join('crops/' + n for n in names)}", ""]
+        for r in range(rows):
+            for c in range(n):
+                part = band.crop((max(0, round((c - .12) * step)), max(0, round((r - .12) * tall)),
+                                  min(band.width, round((c + 1.12) * step)), min(band.height, round((r + 1.12) * tall))))
+                part = enlarge(part, min(3, 1500 / max(part.size)))
+                name = f"{key}-{len(names) + 1}.png"
+                part.save(out / "crops" / name)
+                names.append(name)
+        md += ["", f"## {key} = {f.name}", f"放大图（从左到右、从上到下）：{', '.join('crops/' + n for n in names)}", ""]
         md += [f"- x≈{c['x']:.0f}：" + " ／ ".join(f"{t['text']}(y{t['y']:.0f})" for t in c["items"]) for c in columns(texts, badges)]
         print(f"{key} = {f.name}：{len(names)} 张放大图，{len(texts)} 段文字，角标 {' '.join(b['n'] for b in badges) or '无'}")
-    (out / "scan.json").write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
+    (out / "scan.txt").write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
     (out / "scan.md").write_text("\n".join(md) + "\n", encoding="utf-8")
     print(f"已写入 {out / 'scan.md'} 和 {out / 'crops'}")
 

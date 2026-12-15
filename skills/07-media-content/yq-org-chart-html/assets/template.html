@@ -23,8 +23,10 @@ button { cursor: pointer; }
 :focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
 .ic { width: 16px; height: 16px; flex: none; }
 
-header { background: #fff; border-bottom: 1px solid var(--edge); padding: 14px 20px 12px; z-index: 5; }
-h1 { margin: 0 0 10px; font-size: 20px; line-height: 1.3; font-weight: 600; width: fit-content; }
+header { background: #fff; padding: 14px 20px 10px; }
+#dock { background: #fff; border-bottom: 1px solid var(--edge); z-index: 5; }
+.bar { padding: 0 20px 12px; }
+h1 { margin: 0; font-size: 20px; line-height: 1.3; font-weight: 600; width: fit-content; }
 .bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 .btn {
   display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 12px; white-space: nowrap;
@@ -57,6 +59,27 @@ h1 { margin: 0 0 10px; font-size: 20px; line-height: 1.3; font-weight: 600; widt
 #view { flex: 1; min-height: 360px; overflow: auto; cursor: grab; }
 #view.drag { cursor: grabbing; user-select: none; }
 #tree { width: max-content; min-width: 100%; padding: 24px 12px 60px; display: flex; justify-content: center; }
+
+/* 架构图上方、下方的自由内容。有内容时整页可滚动，工具栏吸顶 */
+body.flow { display: block; height: auto; }
+.flow #dock { position: sticky; top: 0; padding-top: 10px; }
+.flow #view { height: calc(100vh - 62px); }
+.slot { background: #fff; }
+.slot:empty { display: none; }
+#above { margin-top: 10px; }
+#below { border-top: 1px solid var(--edge); padding: 16px 20px 24px; }
+.block { max-width: 1100px; margin-bottom: 16px; }
+.block h2 { margin: 0 0 6px; font-size: 16px; font-weight: 600; }
+.block h3 { margin: 12px 0 4px; font-size: 14px; font-weight: 600; }
+.block p { margin: 0 0 8px; }
+.block ul, .block ol { margin: 0 0 8px; padding-left: 22px; }
+.block table { border-collapse: collapse; margin: 0 0 8px; }
+.block th, .block td { border: 1px solid var(--edge); padding: 5px 10px; text-align: left; vertical-align: top; }
+.block th { background: var(--blue-soft); font-weight: 600; }
+.block a { color: var(--blue); }
+.block iframe { display: block; width: 100%; height: 0; border: 0; }
+.text[contenteditable] { min-height: 48px; padding: 8px; }
+.slot .tools { justify-content: flex-start; border: 0; margin: 4px 0 0; padding: 0; }
 
 /* 树形布局与连线 */
 .node { display: flex; flex-direction: column; align-items: center; }
@@ -117,13 +140,16 @@ h1 { margin: 0 0 10px; font-size: 20px; line-height: 1.3; font-weight: 600; widt
 .moving .card { cursor: pointer; }
 .moving .card:hover { box-shadow: 0 0 0 2px var(--blue); }
 .moving .self .card { opacity: .45; cursor: not-allowed; box-shadow: none; }
-@media print { .bar, #tip { display: none !important; } html, body { height: auto; } #view { overflow: visible; } }
+@media print { #dock { display: none !important; } html, body { height: auto; } #view { overflow: visible; } }
 </style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-search" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="m21 21l-4.34-4.34"/><circle cx="11" cy="11" r="8"/></g></symbol><symbol id="i-x" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 6L6 18M6 6l12 12"/></symbol><symbol id="i-chevrons-up-down" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m7 15l5 5l5-5M7 9l5-5l5 5"/></symbol><symbol id="i-chevrons-down-up" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m7 20l5-5l5 5M7 4l5 5l5-5"/></symbol><symbol id="i-zoom-out" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21l-4.35-4.35M8 11h6"/></g></symbol><symbol id="i-zoom-in" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21l-4.35-4.35M11 8v6m-3-3h6"/></g></symbol><symbol id="i-maximize" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3m8 0h3a2 2 0 0 0 2-2v-3"/></symbol><symbol id="i-undo-2" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5a5.5 5.5 0 0 1-5.5 5.5H11"/></g></symbol><symbol id="i-pencil" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497zM15 5l4 4"/></symbol><symbol id="i-download" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M12 15V3m9 12v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10l5 5l5-5"/></g></symbol><symbol id="i-map-pin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></g></symbol><symbol id="i-chevron-down" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m6 9l6 6l6-6"/></symbol></svg>
 <header>
   <h1 id="title"></h1>
+  <div id="above" class="slot"></div>
+</header>
+<div id="dock">
   <div class="bar">
     <div class="search">
       <svg class="ic"><use href="#i-search"/></svg>
@@ -142,9 +168,10 @@ h1 { margin: 0 0 10px; font-size: 20px; line-height: 1.3; font-weight: 600; widt
     <button class="btn" id="edit" aria-pressed="false"><svg class="ic"><use href="#i-pencil"/></svg><span>编辑</span></button>
     <button class="btn" id="save"><svg class="ic"><use href="#i-download"/></svg>导出 HTML</button>
   </div>
-</header>
-<div id="tip" role="status" hidden><span></span><button hidden>取消</button></div>
+  <div id="tip" role="status" hidden><span></span><button hidden>取消</button></div>
+</div>
 <main id="view" tabindex="0" aria-label="组织架构图"><div id="tree"></div></main>
+<div id="below" class="slot"></div>
 
 <script type="application/json" id="org-data">{{DATA}}</script>
 <script>
@@ -245,6 +272,45 @@ h1 { margin: 0 0 10px; font-size: 20px; line-height: 1.3; font-weight: 600; widt
     document.title = doc.title;
     tree.replaceChildren(branch(doc.root, 0));
   }
+
+  /* ---------- 上方、下方的自由内容 ---------- */
+  const FRAME_HEAD = `<style>body{margin:0;font:14px/1.5 "Segoe UI","Microsoft YaHei","PingFang SC",system-ui,sans-serif;color:#1d2733}</style>`;
+  const FRAME_TAIL = `<script>new ResizeObserver(()=>parent.postMessage({h:document.documentElement.offsetHeight},'*')).observe(document.documentElement)<\/script>`;
+  function blockBody(b) {
+    if (b.kind === 'html') {
+      // 自定义代码放进隔离的框架，出错也不影响架构图
+      const f = el('iframe'); f.title = b.title || '自定义内容';
+      f.setAttribute('sandbox', 'allow-scripts allow-popups'); f.srcdoc = FRAME_HEAD + b.body + FRAME_TAIL;
+      return f;
+    }
+    const d = el('div', 'text'); d.innerHTML = b.body;
+    if (!editing) return d;
+    d.contentEditable = 'true'; d.dataset.ph = '在这里写内容'; d.setAttribute('role', 'textbox'); d.setAttribute('aria-label', '内容');
+    let saved = false;
+    d.onfocus = () => saved = false;
+    d.oninput = () => { if (!saved) { snapshot(); saved = true; } b.body = d.textContent.trim() ? d.innerHTML : ''; if (!b.body) d.textContent = ''; };
+    d.onpaste = e => { e.preventDefault(); document.execCommand('insertText', false, e.clipboardData.getData('text/plain')); };
+    return d;
+  }
+  function renderBlocks() {
+    document.body.classList.toggle('flow', doc.blocks.length > 0);
+    for (const [at, label] of [['above', '在上方加一段文字'], ['below', '在下方加一段文字']]) {
+      const tools = (text, cls, run) => { const t = el('div', 'tools'), b = el('button', cls, text); b.onclick = () => { snapshot(); run(); renderBlocks(); }; t.append(b); return t; };
+      $(at).replaceChildren(...doc.blocks.filter(b => b.at === at).map(b => {
+        const s = el('section', 'block');
+        if (b.title || editing) s.append(field(el('h2'), b, 'title', '小标题'));
+        s.append(blockBody(b));
+        if (editing) s.append(tools('删除这一段', 'del', () => doc.blocks.splice(doc.blocks.indexOf(b), 1)));
+        return s;
+      }));
+      if (editing) $(at).append(tools(label, '', () => doc.blocks.push({ at, kind: 'text', title: '', body: '' })));
+    }
+  }
+  addEventListener('message', e => {
+    const f = [...document.querySelectorAll('.block iframe')].find(x => x.contentWindow === e.source);
+    if (f && e.data?.h > 0) f.style.height = Math.ceil(e.data.h) + 'px';
+  });
+
   const cardOf = id => tree.querySelector(`.card[data-id="${id}"]`);
 
   // 重绘后让指定卡片停在原来的屏幕位置，避免画面跳动
@@ -332,6 +398,7 @@ h1 { margin: 0 0 10px; font-size: 20px; line-height: 1.3; font-weight: 600; widt
     hitId = id;
     render();
     if (zoom < .7) setZoom(.85);
+    if (document.body.classList.contains('flow')) scrollTo(0, view.offsetTop - $('dock').offsetHeight);
     center(id);
     [...$('results').children].forEach((b, j) => b.classList.toggle('cur', j === i));
     $('results').children[i]?.scrollIntoView({ block: 'nearest' });
@@ -351,6 +418,7 @@ h1 { margin: 0 0 10px; font-size: 20px; line-height: 1.3; font-weight: 600; widt
     $('edit').querySelector('span').textContent = on ? '完成编辑' : '编辑';
     $('undo').hidden = !on;
     editTip();
+    renderBlocks();
     renderKeeping(doc.root.id);
   }
   function endMove(id) { movingId = null; editTip(); renderKeeping(id); }
@@ -441,6 +509,7 @@ h1 { margin: 0 0 10px; font-size: 20px; line-height: 1.3; font-weight: 600; widt
     movingId = null; dirty = true;
     $('undo').disabled = !history.length;
     editTip();
+    renderBlocks();
     renderKeeping(doc.root.id);
   };
   addEventListener('keydown', e => { if (e.key === 'Escape' && movingId) endMove(movingId); });
@@ -457,6 +526,7 @@ h1 { margin: 0 0 10px; font-size: 20px; line-height: 1.3; font-weight: 600; widt
     addEventListener('pointercancel', up, { once: true });
   });
 
+  renderBlocks();
   render();
   fit(.7);
 })();

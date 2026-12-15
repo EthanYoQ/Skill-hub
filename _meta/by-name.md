@@ -53,7 +53,7 @@
 | 47 | **yq-clear-context** | [skills/01-agent-engineering/yq-clear-context/](../skills/01-agent-engineering/yq-clear-context/) | 设计工具说明、技能加载或上下文组织时使用。 |
 | 48 | **yq-doc-maintenance** | [skills/08-writing-marketing/yq-doc-maintenance/](../skills/08-writing-marketing/yq-doc-maintenance/) | 文档出现腐化、冲突、重复、导航或归档混乱时使用。 |
 | 49 | **yq-editorial-presentation-html** | [skills/07-media-content/yq-editorial-presentation-html/](../skills/07-media-content/yq-editorial-presentation-html/) | Anthropic 暖色编辑设计语言，用于演示/case sharing/战略汇报。 |
-| 50 | **yq-org-chart-html** | [skills/07-media-content/yq-org-chart-html/](../skills/07-media-content/yq-org-chart-html/) | 把翻拍的 Workday 或猎头组织架构照片，整理成可搜索、可展开、可编辑的单文件 HTML 架构图时使用。 |
+| 50 | **yq-org-chart-html** | [skills/07-media-content/yq-org-chart-html/](../skills/07-media-content/yq-org-chart-html/) | 把翻拍的 Workday 或猎头组织架构照片，整理成可搜索、可展开、可编辑的单文件 HTML 架构图，并可在图的上方、下方加介绍、表格等内容时使用。 |
 | 51 | **yq-pre-push-checks** | [skills/01-agent-engineering/yq-pre-push-checks/](../skills/01-agent-engineering/yq-pre-push-checks/) | 推送或宣称就绪前，选择与变更风险匹配的最小验证。 |
 | 52 | **yq-remove-reasoning-leaks** | [skills/08-writing-marketing/yq-remove-reasoning-leaks/](../skills/08-writing-marketing/yq-remove-reasoning-leaks/) | 技术文本残留评审过程、草稿引用或推理旁白时使用。 |
 | 53 | **yq-simplify-code** | [skills/01-agent-engineering/yq-simplify-code/](../skills/01-agent-engineering/yq-simplify-code/) | 审计代码、测试或门禁是否重复、过度设计或失去用途。 |
