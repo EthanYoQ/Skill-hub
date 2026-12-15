@@ -31,10 +31,17 @@ $beforeIndex = $beforeJson | ConvertFrom-Json
 
 $auditJson = (& $lifecycleScript -Mode Repo -RepoRoot $repoRoot -WorkDir (Join-Path $WorkDir "upstreams") | Out-String).Trim()
 $audit = $auditJson | ConvertFrom-Json
-$errors = @($audit.results | Where-Object { $_.status -like "error:*" -or $_.status -like "unsafe-*" })
-if ($errors.Count -gt 0) {
-    $details = ($errors | ForEach-Object { "$($_.name): $($_.status)" }) -join "`n"
+$unsafe = @($audit.results | Where-Object { $_.status -like "unsafe-*" })
+if ($unsafe.Count -gt 0) {
+    $details = ($unsafe | ForEach-Object { "$($_.name): $($_.status)" }) -join "`n"
     throw "Upstream audit failed:`n$details"
+}
+
+# 单个上游失联（删库、改名、目录搬走）只跳过它自己，其余照常更新；
+# 失联名单写进报告，由 workflow 在最后一步标红。全部失联说明是网络或环境故障，直接中止。
+$unreachable = @($audit.results | Where-Object { $_.status -like "error:*" -or $_.status -like "missing-*" })
+if ($unreachable.Count -gt 0 -and $unreachable.Count -eq @($audit.results).Count) {
+    throw "Every upstream is unreachable. First error: $($unreachable[0].name): $($unreachable[0].status)"
 }
 
 $mirrorDrift = @($audit.results | Where-Object { $_.updatePolicy -eq "mirror" -and $_.status -eq "drift" })
@@ -45,7 +52,10 @@ if ($Apply -and $mirrorDrift.Count -gt 0) {
     $backupRoot = Join-Path $WorkDir "backups"
     $applyJson = (& $lifecycleScript -Mode Repo -RepoRoot $repoRoot -WorkDir (Join-Path $WorkDir "upstreams") -BackupRoot $backupRoot -Apply | Out-String).Trim()
     $applyResult = $applyJson | ConvertFrom-Json
-    $applyErrors = @($applyResult.results | Where-Object { $_.status -like "error:*" -or $_.status -like "unsafe-*" })
+    $unreachableNames = @($unreachable | ForEach-Object name)
+    $applyErrors = @($applyResult.results | Where-Object {
+        ($_.status -like "error:*" -and $_.name -notin $unreachableNames) -or $_.status -like "unsafe-*"
+    })
     if ($applyErrors.Count -gt 0) {
         $details = ($applyErrors | ForEach-Object { "$($_.name): $($_.status)" }) -join "`n"
         throw "Upstream apply failed:`n$details"
@@ -83,6 +93,9 @@ $result = [ordered]@{
             extraLocalFiles = $_.extraLocalFiles
             changedFiles = $_.changedFiles
         }
+    })
+    unreachableUpstreams = @($unreachable | ForEach-Object {
+        [ordered]@{ name = $_.name; upstream = $_.upstream; status = $_.status }
     })
     currentMirrorCount = @($audit.results | Where-Object { $_.updatePolicy -eq "mirror" -and $_.status -eq "current" }).Count
 }
