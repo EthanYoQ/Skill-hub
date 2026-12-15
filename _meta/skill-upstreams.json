@@ -1,6 +1,6 @@
 {
   "version": "1.1",
-  "updated_at": "2026-12-16",
+  "updated_at": "2026-12-15",
   "purpose": "Track verified original upstream repositories for Skill-hub skills so future upgrades can compare evidence-backed sources instead of guessing by skill name.",
   "scope": {
     "startsFrom": [
@@ -56,11 +56,11 @@
         "ref": "main"
       },
       "lastChecked": {
-        "date": "2026-09-15",
-        "commit": "8321021c54d670126ce3b2969d5deb880b4b0c2a"
+        "date": "2026-12-15",
+        "commit": "bf100d562a6643406a67a0ec3c63a6b68058112f"
       },
       "updatePolicy": "mirror",
-      "status": "current",
+      "status": "updated",
       "evidence": [
         "Prior source index entry existed or explicit local URL was present.",
         "Repository cloned or fetched during this audit.",
@@ -125,11 +125,11 @@
         "ref": "main"
       },
       "lastChecked": {
-        "date": "2026-09-15",
-        "commit": "8321021c54d670126ce3b2969d5deb880b4b0c2a"
+        "date": "2026-12-15",
+        "commit": "bf100d562a6643406a67a0ec3c63a6b68058112f"
       },
       "updatePolicy": "mirror",
-      "status": "current",
+      "status": "updated",
       "evidence": [
         "Prior source index entry existed or explicit local URL was present.",
         "Repository cloned or fetched during this audit.",
@@ -151,8 +151,8 @@
         "ref": "main"
       },
       "lastChecked": {
-        "date": "2026-09-15",
-        "commit": "34040c9c568585f6929bedeaad110ad08f079624"
+        "date": "2026-12-15",
+        "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0"
       },
       "updatePolicy": "mirror",
       "status": "current",
@@ -197,8 +197,8 @@
         "ref": "main"
       },
       "lastChecked": {
-        "date": "2026-09-15",
-        "commit": "8321021c54d670126ce3b2969d5deb880b4b0c2a"
+        "date": "2026-12-15",
+        "commit": "bf100d562a6643406a67a0ec3c63a6b68058112f"
       },
       "updatePolicy": "mirror",
       "status": "current",
@@ -246,11 +246,11 @@
         "ref": "main"
       },
       "lastChecked": {
-        "date": "2026-09-15",
-        "commit": "8321021c54d670126ce3b2969d5deb880b4b0c2a"
+        "date": "2026-12-15",
+        "commit": "bf100d562a6643406a67a0ec3c63a6b68058112f"
       },
       "updatePolicy": "mirror",
-      "status": "current",
+      "status": "updated",
       "evidence": [
         "Prior source index entry existed or explicit local URL was present.",
         "Repository cloned or fetched during this audit.",
@@ -272,11 +272,11 @@
         "ref": "main"
       },
       "lastChecked": {
-        "date": "2026-09-15",
-        "commit": "34040c9c568585f6929bedeaad110ad08f079624"
+        "date": "2026-12-15",
+        "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0"
       },
       "updatePolicy": "mirror",
-      "status": "current",
+      "status": "updated",
       "evidence": [
         "Prior source index entry existed or explicit local URL was present.",
         "Repository cloned or fetched during this audit.",
@@ -642,7 +642,7 @@
         "ref": "main"
       },
       "lastChecked": {
-        "date": "2026-09-15",
+        "date": "2026-12-15",
         "commit": "49f948faa9258a0c61caceaf225e179651397431"
       },
       "updatePolicy": "mirror",
@@ -697,7 +697,7 @@
         "ref": "main"
       },
       "lastChecked": {
-        "date": "2026-09-15",
+        "date": "2026-12-15",
         "commit": "49f948faa9258a0c61caceaf225e179651397431"
       },
       "updatePolicy": "mirror",
@@ -740,11 +740,11 @@
         "ref": "main"
       },
       "lastChecked": {
-        "date": "2026-09-15",
-        "commit": "34040c9c568585f6929bedeaad110ad08f079624"
+        "date": "2026-12-15",
+        "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0"
       },
       "updatePolicy": "mirror",
-      "status": "current",
+      "status": "updated",
       "evidence": [
         "Prior source index entry existed or explicit local URL was present.",
         "Repository cloned or fetched during this audit.",
@@ -812,11 +812,11 @@
         "ref": "main"
       },
       "lastChecked": {
-        "date": "2026-09-15",
-        "commit": "34040c9c568585f6929bedeaad110ad08f079624"
+        "date": "2026-12-15",
+        "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0"
       },
       "updatePolicy": "mirror",
-      "status": "current",
+      "status": "updated",
       "evidence": [
         "Prior source index entry existed or explicit local URL was present.",
         "Repository cloned or fetched during this audit.",
@@ -909,8 +909,8 @@
         "ref": "main"
       },
       "lastChecked": {
-        "date": "2026-09-15",
-        "commit": "8321021c54d670126ce3b2969d5deb880b4b0c2a"
+        "date": "2026-12-15",
+        "commit": "bf100d562a6643406a67a0ec3c63a6b68058112f"
       },
       "updatePolicy": "mirror",
       "status": "current",
@@ -935,8 +935,8 @@
         "ref": "main"
       },
       "lastChecked": {
-        "date": "2026-09-15",
-        "commit": "8321021c54d670126ce3b2969d5deb880b4b0c2a"
+        "date": "2026-12-15",
+        "commit": "bf100d562a6643406a67a0ec3c63a6b68058112f"
       },
       "updatePolicy": "mirror",
       "status": "current",
@@ -961,8 +961,8 @@
         "ref": "main"
       },
       "lastChecked": {
-        "date": "2026-09-15",
-        "commit": "8321021c54d670126ce3b2969d5deb880b4b0c2a"
+        "date": "2026-12-15",
+        "commit": "bf100d562a6643406a67a0ec3c63a6b68058112f"
       },
       "updatePolicy": "mirror",
       "status": "current",
@@ -987,11 +987,11 @@
         "ref": "main"
       },
       "lastChecked": {
-        "date": "2026-09-15",
-        "commit": "8321021c54d670126ce3b2969d5deb880b4b0c2a"
+        "date": "2026-12-15",
+        "commit": "bf100d562a6643406a67a0ec3c63a6b68058112f"
       },
       "updatePolicy": "mirror",
-      "status": "current",
+      "status": "updated",
       "evidence": [
         "Prior source index entry existed or explicit local URL was present.",
         "Repository cloned or fetched during this audit.",
