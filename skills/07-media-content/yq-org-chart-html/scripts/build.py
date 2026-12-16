@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""把 org.md 合并、核对，并生成可交互的组织架构图 HTML。只用标准库；核对图需要 Pillow。
+"""把 org.md 合并、核对，并生成可交互的组织架构图 HTML。只用标准库。
 
-用法：python build.py <org.md> --out <输出.html> [--scan <scan.txt>] [--photos <照片目录>] [--template <自定义模板.html>]
+用法：python build.py <org.md> --out <输出.html> [--photos <照片目录>] [--template <自定义模板.html>]
 退出码：0 已生成；1 格式错误，未生成（按提示的行号改 org.md）。
 """
 import argparse
@@ -9,9 +9,10 @@ import html
 import json
 import re
 import sys
-from difflib import SequenceMatcher
 from functools import lru_cache
 from pathlib import Path
+
+from photo import photos_in
 
 sys.stdout.reconfigure(encoding="utf-8")
 ASSETS = Path(__file__).resolve().parent.parent / "assets"
@@ -201,6 +202,11 @@ def same_seat(a, b):
 def fill(old, new, log):
     """同一张卡出现在两处：先出现的为准，只补空白和被截断的内容。"""
     if not zh(old["name"]) and zh(new["name"]):
+        full = re.sub(r"（.*", "", old["name"]).strip() + f"（{zh(new['name'])}）"
+        if "（" in old["name"]:
+            log.append(f"{full}：第 {old['line']} 行姓名是「{old['name']}」，中文名取自第 {new['line']} 行（{new['src']}），以{new['src']}为准")
+        old["name"] = full
+    elif "…" in old["name"] and "…" not in new["name"] and len(zh(new["name"])) > len(zh(old["name"])):
         old["name"] = re.sub(r"（.*", "", old["name"]).strip() + f"（{zh(new['name'])}）"
     for key in ("team", "title", "location", "reports", "note"):
         a, b = old[key], new[key]
@@ -208,10 +214,20 @@ def fill(old, new, log):
             continue
         if not a or (a.endswith("…") and not b.endswith("…") and norm(b).startswith(norm(a[:-1]))):
             old[key] = b
-        elif key != "note" and "…" not in a + b:
+        elif key != "note" and (old["src"] != new["src"] or "…" not in a + b):
             label = {"team": "团队", "title": "职位", "location": "地点", "reports": "人数"}[key]
             kind = "同一来源抄得不一样，请看图改正" if old["src"] == new["src"] else f"以{old['src']}为准"
             log.append(f"{old['name']}：{label} 第 {old['line']} 行「{a}」，第 {new['line']} 行「{b}」——{kind}")
+
+
+def add_note(card, text):
+    card["note"] = "；".join(filter(None, [card["note"], text]))
+
+
+def one_char_off(a, b):
+    """同一上级下面，两份材料各有一个人，姓相同、字数相同、只差一个字：当作同一人的中文名抄错了。"""
+    za, zb = zh(a["name"]), zh(b["name"])
+    return len(za) == len(zb) > 1 and za[0] == zb[0] and sum(x != y for x, y in zip(za, zb)) == 1
 
 
 def graft(target, incoming, log):
@@ -226,6 +242,12 @@ def graft(target, incoming, log):
                 teams = "、".join(h["team"] or h["name"] for h in hits)
                 (deep or hits)[0]["note"] = (deep or hits)[0]["note"] or f"本人带多个团队（{teams}），下级归属待确认"
             hits = deep or hits
+        if not hits:
+            near = [c for c in existing if c["src"] != child["src"] and one_char_off(c, child)
+                    and not any(same_seat(c, k) for k in incoming["children"])]
+            if len(near) == 1:
+                add_note(near[0], f"中文名两份材料不同：{zh(near[0]['name'])}（{near[0]['src']}）、{zh(child['name'])}（{child['src']}），按同一人处理，待核对")
+                hits = near
         if hits:
             graft(hits[0], child, log)
         else:
@@ -260,22 +282,16 @@ def add_notes(root):
             for k in kids:
                 if k["name"] != "Vacant" and not same_person(k["name"], card["name"]) and not any(same_person(k["name"], p) for p in people):
                     people.append(k["name"])
-            if len(people) != said:
-                auto = f"{card['src']} 显示 {said} 名直属下属，图中有 {len(people)} 名，待核对"
-                card["note"] = f"{card['note']}；{auto}" if card["note"] else auto
-        elif said and len(path) <= 1 and not card["note"]:
-            card["note"] = "下级架构没有照片，待补"
+            own = any(same_person(k["name"], card["name"]) for k in kids)  # 本人兼任下级团队，算不算进人数都有可能
+            if said not in (len(people), len(people) + own):
+                empty = sum(k["name"] == "Vacant" for k in kids)
+                auto = f"{card['src']} 显示 {said} 名直属下属，图中有 {len(people)} 名" + (f"和 {empty} 个空岗" if empty else "") + "，待核对"
+                add_note(card, auto)
+        elif said and len(path) <= 1:
+            add_note(card, "下级架构没有照片，待补")
 
 
-# ---------- 与机器识别结果互相核对 ----------
-def similar(a, b):
-    return SequenceMatcher(None, a, b).ratio()
-
-
-def latin(text):
-    return re.sub(r"[^a-z]", "", text.lower())
-
-
+# ---------- 查错 ----------
 @lru_cache(None)
 def pinyin_table():
     rows = [r.split() for r in (ASSETS / "pinyin.txt").read_text(encoding="utf-8").splitlines() if not r.startswith("#")]
@@ -314,105 +330,55 @@ def pinyin_doubt(name):
     return ""
 
 
-def cross_check(sections, scan):
-    doubts, todo = [], []
-    by_photo = {}
+def given_is_pinyin(name):
+    """Sean、Lexi 这类英文名也能拆成拼音，不能据此标黄；单音节的名，或至少一个字读音对得上，才算拼音。"""
+    table, syllables = pinyin_table()
+    given = "".join(re.sub(r"[^a-z ]", "", re.sub(r"（.*", "", name).lower()).split()[:-1])
+    return given in syllables or any(s in given for c in zh(name)[1:] for s in table.get(c, ()) if len(s) > 1)
+
+
+def flatten(sections, log):
+    """Workday 一张截图只有两层，抄成第三层的都是换行排到第二排的同级，直接归位。"""
+    for sec in sections:
+        if sec["src"].lower().startswith("workday"):
+            for kid in list(sec["children"]):
+                deeper = [c for c, _ in walk(kid)][1:]
+                for c in deeper:
+                    log.append(f"第 {c['line']} 行「{c['name']}」：Workday 截图只有两层，已改为「{sec['name']}」的直属下级，以截图规则为准")
+                    c["children"] = []
+                kid["children"] = []
+                sec["children"] += deeper
+
+
+def check(sections, photos):
+    todo = []
+    for n, f in enumerate(photos_in(Path(photos)) if photos else [], 1):
+        if not any(sec["photo"] == f"P{n}" for sec in sections):
+            todo.append(f"P{n}（{f.name}）没有抄写")
     for sec in sections:
         for card, _ in walk(sec):
-            by_photo.setdefault(card["photo"], []).append(card)
-    for sec in sections:
-        for card, path in walk(sec):
-            if len(path) >= 2 and card["src"].lower().startswith("workday"):
-                todo.append(f"第 {card['line']} 行 {card['name']}：Workday 一张截图只有两层（最上面一张 + 下面各排都是它的直属下级），"
-                            "这张卡缩进了三层，多半是把第二排当成了第一排的下级")
-    for key, info in scan.items():
-        cards = by_photo.get(key)
-        if not cards:
-            todo.append(f"{key}（{info['file']}）没有抄写")
-            continue
-        used = set()
-        for card in cards:
-            if card["name"] == "Vacant":
-                continue
-            z, en = zh(card["name"]), latin(re.sub(r"（.*", "", card["name"]))
-            best, score = None, 0
-            for i, t in enumerate(info["texts"]):
-                if i in used:
-                    continue
-                tz, te = zh(t["text"]), latin(re.sub(r"[（(].*", "", t["text"]))
-                s = max(similar(z, tz) if z and tz else 0, similar(en, te) if len(en) > 3 and te else 0)
-                if norm(card["team"]) and norm(t["text"]).startswith(norm(card["team"])[:6]):
-                    s -= .4  # 团队标题里也有人名，不当作姓名行
-                if s > score:
-                    best, score = i, s
-            odd = pinyin_doubt(card["name"])
-            if not info["texts"]:  # 环境里没有文字识别，只能靠拼音核对
-                if odd:
-                    doubts.append((card, None, key, odd))
-                continue
-            if best is None or score < .6:
-                doubts.append((card, None, key, odd or "机器没有识别到这个名字"))
-                continue
-            used.add(best)
-            if odd:
-                doubts.append((card, info["texts"][best], key, odd))
-            t = info["texts"][best]
-            tz = zh(t["text"])
-            if z and tz and z != tz:
-                doubts.append((card, t, key, f"机器读成「{tz}」"))
-            near = [b for b in info["badges"] if abs(b["x"] - t["x"]) < 7 and 0 < t["y"] - b["y"] < 5]
-            if near and near[0]["n"] != "?" and near[0]["n"] != card["reports"]:
-                doubts.append((card, t, key, f"人数抄的是「{card['reports'] or '空'}」，机器读成「{near[0]['n']}」"))
-        mine = [zh(c["name"]) for c in cards if zh(c["name"])]
-        paren = [m[1] for i, t in enumerate(info["texts"]) if i not in used and (m := re.search(rf"[（(]({CJK}{{2,4}})", t["text"]))]
-        has_paren = any(re.search(rf"[（(]{CJK}{{2,4}}", t["text"]) for t in info["texts"])
-        seen = paren if has_paren else [t["text"] for t in info["texts"] if re.fullmatch(rf"{CJK}{{2,3}}", t["text"])]
-        for s in dict.fromkeys(seen):
-            if not any(similar(s, n) > .5 for n in mine):
-                todo.append(f"{key}：机器看到「{s}」，org.md 里没有，确认是否漏抄")
-        expect = sum(1 for c in cards if c["reports"])
-        if len(info["badges"]) > expect + 1:
-            todo.append(f"{key}：图上约有 {len(info['badges'])} 个人数角标，只抄了 {expect} 个")
-    for sec in sections:
-        for card, _ in walk(sec):
+            where = f"第 {card['line']} 行 {card['photo']}「{card['name']}」"
+            if card["name"] != "Vacant" and (odd := pinyin_doubt(card["name"])):
+                todo.append(f"{where}：{odd}")
+                if "待核对" not in card["note"] and given_is_pinyin(card["name"]):
+                    add_note(card, "中文名和英文名读音不一致，待核对")
             if card["children"] and re.fullmatch(r"S?BM(/S?BM)?", card["title"]):
-                todo.append(f"第 {card['line']} 行 {card['name']}（{card['title']}）下面还有人：竖排的卡片通常是平级，确认不是逐级汇报")
-    return doubts, todo
-
-
-def review_sheet(doubts, scan, photos, out):
-    from PIL import Image, ImageDraw
-    from photo import enlarge, load
-    rows = [(i, t, key) for i, (_, t, key, _) in enumerate(doubts, 1) if t]
-    if not rows:
-        return False
-    sheet = Image.new("RGB", (1200, 170 * ((len(rows) + 1) // 2)), "white")
-    draw, cache = ImageDraw.Draw(sheet), {}
-    for n, (i, t, key) in enumerate(rows):
-        im = cache.setdefault(key, load(photos / scan[key]["file"]))
-        cx, cy = t["x"] * im.width / 100, t["y"] * im.height / 100
-        half = im.width * .085
-        part = im.crop((round(cx - half), round(cy - half * .42), round(cx + half), round(cy + half * .16)))
-        part = enlarge(part, 520 / part.width)
-        x, y = n % 2 * 600, n // 2 * 170
-        sheet.paste(part, (x + 60, y + 4))
-        draw.text((x + 8, y + 60), f"#{i}", fill="red", font_size=26)
-    sheet.save(out)
-    return True
+                todo.append(f"{where}（{card['title']}）下面还有人：竖排的卡片通常是平级，确认不是逐级汇报")
+    return todo
 
 
 # ---------- 主流程 ----------
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("org"); ap.add_argument("--out", required=True)
-    ap.add_argument("--scan"); ap.add_argument("--photos")
+    ap.add_argument("--photos")
     ap.add_argument("--template", default=ASSETS / "template.html")
     a = ap.parse_args()
     log = []
     try:
         title, sections, blocks = parse(Path(a.org))
-        scan = json.loads(Path(a.scan).read_text(encoding="utf-8")) if a.scan else {}
-        doubts, todo = cross_check(sections, scan)
+        flatten(sections, log)
+        todo = check(sections, a.photos)
         root = merge(sections, log)
     except FormatError as e:
         print(f"未生成。{e}")
@@ -431,18 +397,11 @@ def main():
     Path(a.out).write_text(page, encoding="utf-8", newline="\n")
 
     print(f"已生成 {a.out}：共 {len(cards)} 张卡片，其中空岗 {sum(c['name'] == 'Vacant' for c, _ in cards)} 个" + (f"；另有 {len(blocks)} 段自由内容" if blocks else "") + "\n")
-    print(f"【一】需要回看照片的 {len(doubts) + len(todo) + len(log)} 处（机器也会错，以你放大后看到的为准；错了就改 org.md 再运行一次）")
-    for i, (card, _t, key, why) in enumerate(doubts, 1):
-        print(f"  #{i} 第 {card['line']} 行 {key}「{card['name']}」：{why}")
+    fyi = [x for x in log if x.endswith("为准")]
+    log = [x for x in log if x not in fyi]
+    print(f"【一】需要回看照片的 {len(todo) + len(log)} 处（以你放大后看到的为准；错了就改 org.md 再运行一次）")
     for x in todo + log:
         print(f"  - {x}")
-    if doubts and a.photos:
-        sheet = Path(a.scan).with_name("review.png")
-        try:
-            if review_sheet(doubts, scan, Path(a.photos), sheet):
-                print(f"  放大对照图：{sheet}（红色编号对应上面的 #）")
-        except ImportError:
-            print("  未安装 Pillow，跳过对照图")
     print("\n【二】卡片上的黄色备注（要告诉用户）")
     for c, _ in cards:
         if c["note"]:
@@ -450,8 +409,10 @@ def main():
     cut = [c["name"] for c, _ in cards if "…" in c["name"]]
     blank = [c["name"] for c, _ in cards if not c["title"]]
     print(f"\n【三】姓名被截断：{'、'.join(cut) or '无'}\n【四】职位没有显示：{'、'.join(blank) or '无'}")
-    if not any(p["texts"] for p in scan.values()):
-        print("【五】这次没有机器识别作核对。同音字（如 枫/峰）和人数角标可能抄错而没有提示，请用户对照原照片再看一遍所有中文名和人数。")
+    print("【五】脚本已自动处理，不用改：" + ("" if fyi else "无"))
+    for x in fyi:
+        print(f"  - {x}")
+    print("【六】中文名和人数是看图抄的。同音字（如 琳/淋）和小角标抄错时脚本查不出来，请用户对照原照片再看一遍。")
     return 0
 
 
