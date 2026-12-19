@@ -1,14 +1,14 @@
 {
   "version": "1.1",
-  "updated_at": "2026-12-19",
+  "updated_at": "2026-12-20",
   "purpose": "Track verified original upstream repositories for Skill-hub skills so future upgrades can compare evidence-backed sources instead of guessing by skill name.",
   "scope": {
     "startsFrom": [
       "_meta/skill-upstreams.json",
       "_meta/skills-lock.json"
     ],
-    "localSkillCount": 67,
-    "sharedSkillCount": 59,
+    "localSkillCount": 68,
+    "sharedSkillCount": 60,
     "projectSkillCount": 8
   },
   "rules": [
@@ -26,7 +26,7 @@
   },
   "verificationSummary": {
     "countsByClassification": {
-      "self": 20,
+      "self": 21,
       "open-source": 36,
       "candidate": 1,
       "local": 10
@@ -1286,6 +1286,32 @@
         "Run skill-creator quick_validate.py and the documented behavior cases after changes."
       ],
       "notes": "Self-maintained shared skill; external automatic updates are disabled."
+    },
+    {
+      "name": "yq-public-content-check",
+      "path": "skills/01-agent-engineering/yq-public-content-check/",
+      "classification": "self",
+      "upstream": {
+        "url": "https://github.com/deepseek-ai/deepseek-harness",
+        "path": ".agents/skills/dsh-public-content-check/",
+        "ref": "master"
+      },
+      "lastChecked": {
+        "date": "2026-12-20",
+        "commit": "9e7a0955611d0ce6ad198b8b750cbb90ee1d120b"
+      },
+      "updatePolicy": "manual",
+      "status": "adapted",
+      "evidence": [
+        "Adapted from deepseek-ai/deepseek-harness .agents/skills/dsh-public-content-check/SKILL.md (master @ 9e7a0955611d0ce6ad198b8b750cbb90ee1d120b, license: MIT).",
+        "Extended with fail-closed local private denylist scanner (scripts/scan_public_content.py), generic triangulation/secret/metadata rules, and mandatory item-by-item user confirmation gate.",
+        "Zero personal identifiers stored in this repository; validated via --self-test (10/10), real-denylist self-scan (exit 0), quick_validate.py, and 3x2 sandboxed evals (with_skill 15/15 vs without_skill 2/15)."
+      ],
+      "verificationPath": [
+        "Run scripts/scan_public_content.py --self-test and skill-creator quick_validate.py after changes.",
+        "Manually review upstream changes in deepseek-ai/deepseek-harness; do not auto-overwrite."
+      ],
+      "notes": "Owner-maintained privacy gate adapted from MIT-licensed upstream dsh-public-content-check; external automatic updates are disabled."
     },
     {
       "name": "yq-technical-writing",

@@ -1,0 +1,4 @@
+interface:
+  display_name: "YQ Public Content Check"
+  short_description: "Block privacy leaks before anything goes public"
+  default_prompt: "Use $yq-public-content-check before committing, pushing, publishing, or posting this content."
