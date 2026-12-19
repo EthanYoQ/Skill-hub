@@ -14,7 +14,7 @@
 
 **Start here:** [Browse every skill by name](./_meta/by-name.md) · [Explore by capability domain](./_meta/by-domain.md) · [Read the machine-readable index](./_meta/skills-lock.json) · [Check sources and maintenance boundaries](./_meta/skill-upstreams.json)
 
-Skill-hub is a public Chinese-first AI Agent skill library for Codex, Claude Code, Antigravity, and related AI coding tools. It collects reusable `SKILL.md` automation practices, AI coding workflows, and prompt templates. The repository currently contains **60** reusable skills: **60** shared skills organized by capability domain and **0** project-specific skills archived by project for lookup, local sync, source tracking, and ongoing maintenance.
+Skill-hub is a public Chinese-first AI Agent skill library for Codex, Claude Code, Antigravity, and related AI coding tools. It collects reusable `SKILL.md` automation practices, AI coding workflows, and prompt templates. The repository currently contains **59** reusable skills: **59** shared skills organized by capability domain and **0** project-specific skills archived by project for lookup, local sync, source tracking, and ongoing maintenance.
 
 **Search intent:** Codex skills and Claude Code skills, Chinese AI Agent skill library, AI coding workflows, and prompt templates.
 
@@ -54,7 +54,7 @@ Shared skills live under `skills/`; project-specific skills live under `projects
 ## <img src="assets/README/icons/directory.svg" width="20" alt=""> Directory Structure
 
 ```text
-skills/                        # 60 shared skills, 7 capability domains
+skills/                        # 59 shared skills, 7 capability domains
 |-- 01-agent-engineering/      # Agent building, debugging, autonomy loops, harnesses
 |-- 02-coding-languages/       # Programming languages
 |-- 03-frameworks/             # Frameworks and technology stacks
@@ -162,7 +162,7 @@ The cloud [`refresh-upstream-skills.yml`](./.github/workflows/refresh-upstream-s
 - After editing skill descriptions, rebuild indexes so `by-name`, `by-domain`, and the machine-readable index stay aligned.
 - When changing upstream source judgments, require evidence; do not write an unverified similar repository as a confirmed source.
 - Do not revert other people's worktree changes; before committing, keep the scope to README files, icons, or explicitly authorized files.
-- Boundary with private repository: Maintain a clear separation with [Skill-hub-private](https://github.com/EthanYoQ/Skill-hub-private). Published shared skills (including `media-use`, `skill-lifecycle-manager`, `xhs-pharma-social-listening`, `yq-article-style-imitation`, and `yq-editorial-presentation-html`) are authoritatively maintained in this public repository; corresponding duplicate archives in the private backup repository have been synchronized and purged to avoid drift.
+- Boundary with private repository: Maintain a clear separation with [Skill-hub-private](https://github.com/EthanYoQ/Skill-hub-private). Published shared skills (including `media-use`, `skill-lifecycle-manager`, `xhs-pharma-social-listening`, and `yq-article-style-imitation`) are authoritatively maintained in this public repository; corresponding duplicate archives in the private backup repository have been synchronized and purged to avoid drift.
 
 ## <img src="assets/README/icons/privacy.svg" width="20" alt=""> Privacy Boundary
 

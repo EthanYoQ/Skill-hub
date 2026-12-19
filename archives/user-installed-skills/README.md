@@ -166,7 +166,6 @@ Exact file snapshots retained before local cleanup. Directory hashes include fil
 | skill-lifecycle-manager | hub-local-source | [0143a0d1372a542a](../../archives/user-installed-skills/skill-lifecycle-manager/0143a0d1372a542a/skill-lifecycle-manager/SKILL.md) |
 | yq-windows-trash-cleaner | hub-local-source | [99438044b7c3b652](../../archives/user-installed-skills/yq-windows-trash-cleaner/99438044b7c3b652/yq-windows-trash-cleaner/SKILL.md) |
 | aliyun-swas-manage | project-skill | [1f89c6ea527741b3](../../archives/user-installed-skills/aliyun-swas-manage/1f89c6ea527741b3/aliyun-swas-manage/SKILL.md) |
-| yq-editorial-presentation-html | hub-local-source | [80d9dcdf01a5dac6](../../archives/user-installed-skills/yq-editorial-presentation-html/80d9dcdf01a5dac6/yq-editorial-presentation-html/SKILL.md) |
 | humanized-chinese-writing-polisher | project-skill | [131740a7036b42c7](../../archives/user-installed-skills/humanized-chinese-writing-polisher/131740a7036b42c7/humanized-chinese-writing-polisher/SKILL.md) |
 | lark-base | historical-backup | [61a9ddfd289f4978](../../archives/user-installed-skills/lark-base/61a9ddfd289f4978/lark-base/SKILL.md) |
 | lark-sheets | historical-backup | [5c0ed7fbf5593355](../../archives/user-installed-skills/lark-sheets/5c0ed7fbf5593355/lark-sheets/SKILL.md) |

@@ -1,6 +1,6 @@
 {
   "version": "1.1",
-  "updated_at": "2026-12-15",
+  "updated_at": "2026-12-19",
   "purpose": "Track verified original upstream repositories for Skill-hub skills so future upgrades can compare evidence-backed sources instead of guessing by skill name.",
   "scope": {
     "startsFrom": [
@@ -26,10 +26,10 @@
   },
   "verificationSummary": {
     "countsByClassification": {
+      "self": 20,
       "open-source": 36,
-      "self": 21,
-      "local": 10,
-      "candidate": 1
+      "candidate": 1,
+      "local": 10
     },
     "githubCodeSearch": "Blocked by GitHub API rate limit during broad exact-name search; unresolved entries keep verificationPath commands for later retry.",
     "readOnlyAuditCommand": ".\\skills\\01-agent-engineering\\skill-lifecycle-manager\\scripts\\check_upstreams.ps1"
@@ -290,24 +290,6 @@
       "normalization": {
         "trimTrailingWhitespace": true
       }
-    },
-    {
-      "name": "yq-editorial-presentation-html",
-      "path": "skills/07-media-content/yq-editorial-presentation-html/",
-      "classification": "self",
-      "updatePolicy": "none",
-      "status": "self-inaccessible-upstream",
-      "evidence": [
-        "README identifies yq-editorial-presentation-html.",
-        "README installation block references https://github.com/EthanYoQ/editorial-presentation-skill.git.",
-        "git ls-remote and authenticated gh repo view both returned Repository not found during the 2026-07-14 audit.",
-        "The local skill was independently validated with skill-creator and remains the available canonical copy."
-      ],
-      "verificationPath": [
-        "Ask repository owner to make EthanYoQ/editorial-presentation-skill accessible or provide a replacement upstream URL.",
-        "After access is available, compare normalized tree and record commit before enabling mapped or mirror updates."
-      ],
-      "notes": "Manual maintenance only unless owner provides an explicit upstream and comparison commit."
     },
     {
       "name": "ui-ux-pro-max",

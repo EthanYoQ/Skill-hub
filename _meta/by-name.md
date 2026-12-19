@@ -1,6 +1,6 @@
 # 按技能名 A-Z 索引
 
-共 60 个技能（60 个共享 + 0 个项目私有）。项目私有技能以 *(项目)* 标注。
+共 59 个技能（59 个共享 + 0 个项目私有）。项目私有技能以 *(项目)* 标注。
 
 | # | 技能名 | 路径 | 中文简介 |
 |---|---|---|---|
@@ -52,15 +52,14 @@
 | 46 | **yq-article-style-imitation** | [skills/08-writing-marketing/yq-article-style-imitation/](../skills/08-writing-marketing/yq-article-style-imitation/) | 任意作家文章风格仿写：验证作者原文、拆解表达 DNA、生成并修复公众号/小红书稿。 |
 | 47 | **yq-clear-context** | [skills/01-agent-engineering/yq-clear-context/](../skills/01-agent-engineering/yq-clear-context/) | 设计工具说明、技能加载或上下文组织时使用。 |
 | 48 | **yq-doc-maintenance** | [skills/08-writing-marketing/yq-doc-maintenance/](../skills/08-writing-marketing/yq-doc-maintenance/) | 文档出现腐化、冲突、重复、导航或归档混乱时使用。 |
-| 49 | **yq-editorial-presentation-html** | [skills/07-media-content/yq-editorial-presentation-html/](../skills/07-media-content/yq-editorial-presentation-html/) | Anthropic 暖色编辑设计语言，用于演示/case sharing/战略汇报。 |
-| 50 | **yq-org-chart-html** | [skills/07-media-content/yq-org-chart-html/](../skills/07-media-content/yq-org-chart-html/) | 把翻拍的 Workday 或猎头组织架构照片，整理成可搜索、可展开、可编辑的单文件 HTML 架构图，并可在图的上方、下方加介绍、表格等内容时使用。 |
-| 51 | **yq-pre-push-checks** | [skills/01-agent-engineering/yq-pre-push-checks/](../skills/01-agent-engineering/yq-pre-push-checks/) | 推送或宣称就绪前，选择与变更风险匹配的最小验证。 |
-| 52 | **yq-remove-reasoning-leaks** | [skills/08-writing-marketing/yq-remove-reasoning-leaks/](../skills/08-writing-marketing/yq-remove-reasoning-leaks/) | 技术文本残留评审过程、草稿引用或推理旁白时使用。 |
-| 53 | **yq-simplify-code** | [skills/01-agent-engineering/yq-simplify-code/](../skills/01-agent-engineering/yq-simplify-code/) | 审计代码、测试或门禁是否重复、过度设计或失去用途。 |
-| 54 | **yq-software-promo-video** | [skills/07-media-content/yq-software-promo-video/](../skills/07-media-content/yq-software-promo-video/) | 制作 45 秒软件拉新宣传短视频（纸艺定格或实机动效），涵盖痛点钩子分镜、全屏实机与局部放大双层构图、原速连贯 TTS 配音反推切镜、全局节拍立体声配乐混音校验及多平台防限流封面文案；当用户要为桌面软件、Web 应用、CLI 或开源项目制作 30-60 秒宣传片、产品功能演示短视频或 B站/抖音/小红书/知乎投放物料时使用。 |
-| 55 | **yq-stable-tests** | [skills/01-agent-engineering/yq-stable-tests/](../skills/01-agent-engineering/yq-stable-tests/) | 测试出现偶发失败、资源争用或异步清理问题时使用。 |
-| 56 | **yq-technical-writing** | [skills/08-writing-marketing/yq-technical-writing/](../skills/08-writing-marketing/yq-technical-writing/) | 编写或精简技术文档、注释、提示词和界面文案时使用。 |
-| 57 | **yq-translate-docs** | [skills/08-writing-marketing/yq-translate-docs/](../skills/08-writing-marketing/yq-translate-docs/) | 维护中英双语文档的语义一致、结构对应和自然表达。 |
-| 58 | **yq-ui-checks** | [skills/07-media-content/yq-ui-checks/](../skills/07-media-content/yq-ui-checks/) | 开发或审查界面的反馈、可读性和交互边界时使用。 |
-| 59 | **yq-vps-vpn-deploy** | [skills/03-frameworks/yq-vps-vpn-deploy/](../skills/03-frameworks/yq-vps-vpn-deploy/) | 部署、复核和维护 VPS 双协议代理，验证 REALITY 的 HTTPS 回落、收敛公网入口、验证 TUIC 续期，并交付 Clash Verge 和 Shadowrocket 配置。 |
-| 60 | **yq-windows-trash-cleaner** | [skills/01-agent-engineering/yq-windows-trash-cleaner/](../skills/01-agent-engineering/yq-windows-trash-cleaner/) | Windows C盘、项目垃圾、Docker/WSL、Git worktree、CodeGraph、Agent 会话或内存异常需要安全审计、清理和验证时使用。 |
+| 49 | **yq-org-chart-html** | [skills/07-media-content/yq-org-chart-html/](../skills/07-media-content/yq-org-chart-html/) | 把翻拍的 Workday 或猎头组织架构照片，整理成可搜索、可展开、可编辑的单文件 HTML 架构图，并可在图的上方、下方加介绍、表格等内容时使用。 |
+| 50 | **yq-pre-push-checks** | [skills/01-agent-engineering/yq-pre-push-checks/](../skills/01-agent-engineering/yq-pre-push-checks/) | 推送或宣称就绪前，选择与变更风险匹配的最小验证。 |
+| 51 | **yq-remove-reasoning-leaks** | [skills/08-writing-marketing/yq-remove-reasoning-leaks/](../skills/08-writing-marketing/yq-remove-reasoning-leaks/) | 技术文本残留评审过程、草稿引用或推理旁白时使用。 |
+| 52 | **yq-simplify-code** | [skills/01-agent-engineering/yq-simplify-code/](../skills/01-agent-engineering/yq-simplify-code/) | 审计代码、测试或门禁是否重复、过度设计或失去用途。 |
+| 53 | **yq-software-promo-video** | [skills/07-media-content/yq-software-promo-video/](../skills/07-media-content/yq-software-promo-video/) | 制作 45 秒软件拉新宣传短视频（纸艺定格或实机动效），涵盖痛点钩子分镜、全屏实机与局部放大双层构图、原速连贯 TTS 配音反推切镜、全局节拍立体声配乐混音校验及多平台防限流封面文案；当用户要为桌面软件、Web 应用、CLI 或开源项目制作 30-60 秒宣传片、产品功能演示短视频或 B站/抖音/小红书/知乎投放物料时使用。 |
+| 54 | **yq-stable-tests** | [skills/01-agent-engineering/yq-stable-tests/](../skills/01-agent-engineering/yq-stable-tests/) | 测试出现偶发失败、资源争用或异步清理问题时使用。 |
+| 55 | **yq-technical-writing** | [skills/08-writing-marketing/yq-technical-writing/](../skills/08-writing-marketing/yq-technical-writing/) | 编写或精简技术文档、注释、提示词和界面文案时使用。 |
+| 56 | **yq-translate-docs** | [skills/08-writing-marketing/yq-translate-docs/](../skills/08-writing-marketing/yq-translate-docs/) | 维护中英双语文档的语义一致、结构对应和自然表达。 |
+| 57 | **yq-ui-checks** | [skills/07-media-content/yq-ui-checks/](../skills/07-media-content/yq-ui-checks/) | 开发或审查界面的反馈、可读性和交互边界时使用。 |
+| 58 | **yq-vps-vpn-deploy** | [skills/03-frameworks/yq-vps-vpn-deploy/](../skills/03-frameworks/yq-vps-vpn-deploy/) | 部署、复核和维护 VPS 双协议代理，验证 REALITY 的 HTTPS 回落、收敛公网入口、验证 TUIC 续期，并交付 Clash Verge 和 Shadowrocket 配置。 |
+| 59 | **yq-windows-trash-cleaner** | [skills/01-agent-engineering/yq-windows-trash-cleaner/](../skills/01-agent-engineering/yq-windows-trash-cleaner/) | Windows C盘、项目垃圾、Docker/WSL、Git worktree、CodeGraph、Agent 会话或内存异常需要安全审计、清理和验证时使用。 |
