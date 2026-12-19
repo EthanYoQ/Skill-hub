@@ -1,6 +1,6 @@
 # 按技能名 A-Z 索引
 
-共 56 个技能（56 个共享 + 0 个项目私有）。项目私有技能以 *(项目)* 标注。
+共 55 个技能（55 个共享 + 0 个项目私有）。项目私有技能以 *(项目)* 标注。
 
 | # | 技能名 | 路径 | 中文简介 |
 |---|---|---|---|
@@ -50,13 +50,12 @@
 | 44 | **yq-article-style-imitation** | [skills/08-writing-marketing/yq-article-style-imitation/](../skills/08-writing-marketing/yq-article-style-imitation/) | 任意作家文章风格仿写：验证作者原文、拆解表达 DNA、生成并修复公众号/小红书稿。 |
 | 45 | **yq-clear-context** | [skills/01-agent-engineering/yq-clear-context/](../skills/01-agent-engineering/yq-clear-context/) | 设计工具说明、技能加载或上下文组织时使用。 |
 | 46 | **yq-doc-maintenance** | [skills/08-writing-marketing/yq-doc-maintenance/](../skills/08-writing-marketing/yq-doc-maintenance/) | 文档出现腐化、冲突、重复、导航或归档混乱时使用。 |
-| 47 | **yq-editorial-presentation-html** | [skills/07-media-content/yq-editorial-presentation-html/](../skills/07-media-content/yq-editorial-presentation-html/) | Anthropic 暖色编辑设计语言，用于演示/case sharing/战略汇报。 |
-| 48 | **yq-pre-push-checks** | [skills/01-agent-engineering/yq-pre-push-checks/](../skills/01-agent-engineering/yq-pre-push-checks/) | 推送或宣称就绪前，选择与变更风险匹配的最小验证。 |
-| 49 | **yq-remove-reasoning-leaks** | [skills/08-writing-marketing/yq-remove-reasoning-leaks/](../skills/08-writing-marketing/yq-remove-reasoning-leaks/) | 技术文本残留评审过程、草稿引用或推理旁白时使用。 |
-| 50 | **yq-simplify-code** | [skills/01-agent-engineering/yq-simplify-code/](../skills/01-agent-engineering/yq-simplify-code/) | 审计代码、测试或门禁是否重复、过度设计或失去用途。 |
-| 51 | **yq-stable-tests** | [skills/01-agent-engineering/yq-stable-tests/](../skills/01-agent-engineering/yq-stable-tests/) | 测试出现偶发失败、资源争用或异步清理问题时使用。 |
-| 52 | **yq-technical-writing** | [skills/08-writing-marketing/yq-technical-writing/](../skills/08-writing-marketing/yq-technical-writing/) | 编写或精简技术文档、注释、提示词和界面文案时使用。 |
-| 53 | **yq-translate-docs** | [skills/08-writing-marketing/yq-translate-docs/](../skills/08-writing-marketing/yq-translate-docs/) | 维护中英双语文档的语义一致、结构对应和自然表达。 |
-| 54 | **yq-ui-checks** | [skills/07-media-content/yq-ui-checks/](../skills/07-media-content/yq-ui-checks/) | 开发或审查界面的反馈、可读性和交互边界时使用。 |
-| 55 | **yq-vps-vpn-deploy** | [skills/03-frameworks/yq-vps-vpn-deploy/](../skills/03-frameworks/yq-vps-vpn-deploy/) | 引导新手用 Agent 为搬瓦工等 VPS 部署双协议代理并导入客户端。 |
-| 56 | **yq-windows-trash-cleaner** | [skills/01-agent-engineering/yq-windows-trash-cleaner/](../skills/01-agent-engineering/yq-windows-trash-cleaner/) | Windows C盘、项目垃圾、Docker/WSL、Git worktree、CodeGraph、Agent 会话或内存异常需要安全审计、清理和验证时使用。 |
+| 47 | **yq-pre-push-checks** | [skills/01-agent-engineering/yq-pre-push-checks/](../skills/01-agent-engineering/yq-pre-push-checks/) | 推送或宣称就绪前，选择与变更风险匹配的最小验证。 |
+| 48 | **yq-remove-reasoning-leaks** | [skills/08-writing-marketing/yq-remove-reasoning-leaks/](../skills/08-writing-marketing/yq-remove-reasoning-leaks/) | 技术文本残留评审过程、草稿引用或推理旁白时使用。 |
+| 49 | **yq-simplify-code** | [skills/01-agent-engineering/yq-simplify-code/](../skills/01-agent-engineering/yq-simplify-code/) | 审计代码、测试或门禁是否重复、过度设计或失去用途。 |
+| 50 | **yq-stable-tests** | [skills/01-agent-engineering/yq-stable-tests/](../skills/01-agent-engineering/yq-stable-tests/) | 测试出现偶发失败、资源争用或异步清理问题时使用。 |
+| 51 | **yq-technical-writing** | [skills/08-writing-marketing/yq-technical-writing/](../skills/08-writing-marketing/yq-technical-writing/) | 编写或精简技术文档、注释、提示词和界面文案时使用。 |
+| 52 | **yq-translate-docs** | [skills/08-writing-marketing/yq-translate-docs/](../skills/08-writing-marketing/yq-translate-docs/) | 维护中英双语文档的语义一致、结构对应和自然表达。 |
+| 53 | **yq-ui-checks** | [skills/07-media-content/yq-ui-checks/](../skills/07-media-content/yq-ui-checks/) | 开发或审查界面的反馈、可读性和交互边界时使用。 |
+| 54 | **yq-vps-vpn-deploy** | [skills/03-frameworks/yq-vps-vpn-deploy/](../skills/03-frameworks/yq-vps-vpn-deploy/) | 引导新手用 Agent 为搬瓦工等 VPS 部署双协议代理并导入客户端。 |
+| 55 | **yq-windows-trash-cleaner** | [skills/01-agent-engineering/yq-windows-trash-cleaner/](../skills/01-agent-engineering/yq-windows-trash-cleaner/) | Windows C盘、项目垃圾、Docker/WSL、Git worktree、CodeGraph、Agent 会话或内存异常需要安全审计、清理和验证时使用。 |

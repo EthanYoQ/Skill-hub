@@ -1,11 +1,11 @@
 {
   "version": "2.0",
-  "generated_at": "2026-10-18T14:57:21+08:00",
-  "note": "Rebuilt indexes from repository SKILL.md files. Total: 56 shared + 0 projects = 56 total",
+  "generated_at": "2026-12-20T00:55:29+08:00",
+  "note": "Rebuilt indexes from repository SKILL.md files. Total: 55 shared + 0 projects = 55 total",
   "counts": {
-    "shared": 56,
+    "shared": 55,
     "projects": 0,
-    "total": 56
+    "total": 55
   },
   "shared": [
     {
@@ -260,12 +260,6 @@
       "domain": "07-media-content",
       "path": "skills/07-media-content/xlsx/",
       "descriptionZh": "电子表格 .xlsx/.csv 等创建、编辑、公式、格式、数据分析与可视化。"
-    },
-    {
-      "name": "yq-editorial-presentation-html",
-      "domain": "07-media-content",
-      "path": "skills/07-media-content/yq-editorial-presentation-html/",
-      "descriptionZh": "Anthropic 暖色编辑设计语言，用于演示/case sharing/战略汇报。"
     },
     {
       "name": "yq-ui-checks",

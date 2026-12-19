@@ -1,6 +1,6 @@
 # 按能力域索引
 
-共 56 个技能，按 7 个能力域 + projects（项目私有）分组。
+共 55 个技能，按 7 个能力域 + projects（项目私有）分组。
 
 ## 目录
 
@@ -8,7 +8,7 @@
 - [02 编程语言](#02-编程语言)（1）
 - [03 框架与技术栈](#03-框架与技术栈)（4）
 - [06 数据与检索](#06-数据与检索)（1）
-- [07 媒体与内容制作](#07-媒体与内容制作)（26）
+- [07 媒体与内容制作](#07-媒体与内容制作)（25）
 - [08 写作与营销](#08-写作与营销)（5）
 - [10 行业与业务](#10-行业与业务)（7）
 - [Projects 项目私有](#projects-项目私有)（0）
@@ -51,7 +51,7 @@
 |---|---|---|
 | **data-scraper-agent** | [skills/06-data-search/data-scraper-agent/](../skills/06-data-search/data-scraper-agent/) | 构建全自动 AI 数据采集 Agent：按计划抓取公开源并用 LLM 富化入库。 |
 
-## 07 媒体与内容制作（26）
+## 07 媒体与内容制作（25）
 
 | 技能名 | 路径 | 中文简介 |
 |---|---|---|
@@ -79,7 +79,6 @@
 | **ui-ux-pro-max** | [skills/07-media-content/ui-ux-pro-max/](../skills/07-media-content/ui-ux-pro-max/) | 设计、构建或审查 Web/移动端 UI 时，检索风格、配色、字体、布局、UX、动效、图表及多技术栈实现建议。 |
 | **wechat-article** | [skills/07-media-content/wechat-article/](../skills/07-media-content/wechat-article/) | 傅盛风格的公众号文章创作：对话式、故事驱动、有观点。 |
 | **xlsx** | [skills/07-media-content/xlsx/](../skills/07-media-content/xlsx/) | 电子表格 .xlsx/.csv 等创建、编辑、公式、格式、数据分析与可视化。 |
-| **yq-editorial-presentation-html** | [skills/07-media-content/yq-editorial-presentation-html/](../skills/07-media-content/yq-editorial-presentation-html/) | Anthropic 暖色编辑设计语言，用于演示/case sharing/战略汇报。 |
 | **yq-ui-checks** | [skills/07-media-content/yq-ui-checks/](../skills/07-media-content/yq-ui-checks/) | 开发或审查界面的反馈、可读性和交互边界时使用。 |
 
 ## 08 写作与营销（5）

@@ -174,7 +174,7 @@ Windows 上常用 Directory Junction 让多个 Agent 共享同一份技能目录
 - 修改技能描述后，运行索引重建脚本，确保 `by-name`、`by-domain` 和机器索引一致。
 - 修改上游来源判断时，必须有证据；不要把未证实的相似仓库写成确定来源。
 - 不修改别人的工作区改动；提交前只整理自己本次触碰的 README、图标或明确授权文件。
-- 与私人仓库边界：与私人仓库 ([Skill-hub-private](https://github.com/EthanYoQ/Skill-hub-private)) 保持严格职责划分。已进入公开库维护的共享技能（包括 `media-use`、`skill-lifecycle-manager`、`xhs-pharma-social-listening`、`yq-article-style-imitation`、`yq-editorial-presentation-html`）以本公开仓库为唯一权威源，私人备份库中对应的重复快照已同步清理，避免多头维护。
+- 与私人仓库边界：与私人仓库 ([Skill-hub-private](https://github.com/EthanYoQ/Skill-hub-private)) 保持严格职责划分。已进入公开库维护的共享技能（包括 `media-use`、`skill-lifecycle-manager`、`xhs-pharma-social-listening`、`yq-article-style-imitation`）以本公开仓库为唯一权威源，私人备份库中对应的重复快照已同步清理，避免多头维护。
 
 ## <img src="assets/README/icons/privacy.svg" width="20" alt=""> 隐私边界
 
