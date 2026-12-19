@@ -1137,13 +1137,6 @@
       "scope": "project-skill"
     },
     {
-      "name": "yq-editorial-presentation-html",
-      "path": "archives/user-installed-skills/yq-editorial-presentation-html/80d9dcdf01a5dac6/yq-editorial-presentation-html",
-      "treeSha256": "80d9dcdf01a5dac6cafc4797201718a71a80204c4da6af4f0f2d488d6cda26d4",
-      "fileCount": 25,
-      "scope": "hub-local-source"
-    },
-    {
       "name": "humanized-chinese-writing-polisher",
       "path": "archives/user-installed-skills/humanized-chinese-writing-polisher/131740a7036b42c7/humanized-chinese-writing-polisher",
       "treeSha256": "131740a7036b42c7aa78e8258414da3363073a6e2d2640fce2d0e43f9a0d9e34",
